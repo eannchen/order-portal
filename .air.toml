@@ -1,0 +1,13 @@
+tmp_dir = ".air-tmp"
+
+[build]
+cmd = "go build -o ./.air-tmp/order-portal ."
+entrypoint = ["./.air-tmp/order-portal"]
+include_ext = ["go", "html", "css", "js"]
+exclude_dir = [".air-tmp", ".git", ".scratch"]
+# Test-only edits should not reset the running application's order state.
+exclude_regex = ['_test\.go$']
+
+[misc]
+clean_on_exit = true
+startup_banner = ""

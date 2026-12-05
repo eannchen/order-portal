@@ -1,0 +1,188 @@
+/* Shared colours and typography. */
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #18273b;
+  background: #f5f2ed;
+  --ink: #18273b;
+  --muted: #535d6a;
+  --line: #e4e0d8;
+  --paper: #fffdf9;
+  --navy: #192c43;
+}
+
+* { box-sizing: border-box; }
+
+/* Respect the hidden attribute when JavaScript changes which actions are available. */
+[hidden] { display: none !important; }
+
+body { margin: 0; min-height: 100vh; }
+
+h1, h2, h3, p { margin: 0; }
+
+/* Keep the header and page content aligned. */
+.shell {
+  width: min(1100px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.masthead { border-bottom: 1px solid var(--line); }
+
+.masthead-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 720;
+  font-size: 1.12rem;
+  letter-spacing: -.025em;
+}
+
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #294b43;
+  position: relative;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 6px 8px;
+  border: 1px solid #d7e8cd;
+  border-radius: 80% 0 80% 0;
+  transform: rotate(17deg);
+}
+
+.masthead-label {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.page-heading { padding: clamp(38px, 7vw, 92px) 0 clamp(25px, 4vw, 44px); }
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 7.3vw, 6rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+
+main { padding-bottom: 52px; }
+
+/* Order layout and status indicators. */
+.order-card {
+  max-width: 720px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 16px 38px #29334b0a;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: clamp(22px, 4vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+
+.label {
+  font-size: .73rem;
+  font-weight: 740;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.order-header .label { color: var(--muted); }
+
+.order-header h2 {
+  margin-top: 6px;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  line-height: 1.16;
+  letter-spacing: -.04em;
+}
+
+.status-badge {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #eeede8;
+  color: #49515a;
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+.status-badge[data-status="pending"] { background: #f7edda; color: #713e15; }
+.status-badge[data-status="cancelled"] { background: #e3f0e9; color: #235342; }
+
+.order-body { padding: clamp(22px, 4vw, 38px); }
+
+.order-body h3 {
+  font-size: 1.24rem;
+  letter-spacing: -.02em;
+}
+
+.order-body > p {
+  margin-top: 8px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Surface request errors beside the available recovery action. */
+.order-body > .notice {
+  margin-top: 24px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border-left: 3px solid currentColor;
+  background: #fbe9e8;
+  color: #8a3034;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.notice:empty { display: none; }
+
+/* Let the actions wrap on narrow screens. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+button {
+  min-height: 46px;
+  padding: 10px 17px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible { outline: 3px solid #bd792f; outline-offset: 3px; }
+
+.primary-button { background: var(--navy); color: white; }
+.primary-button:not(:disabled):hover { background: #2a4866; }
+.secondary-button { border-color: #b9bec1; background: transparent; color: var(--ink); }
+.secondary-button:not(:disabled):hover { background: #eeede8; }
+
+/* Reduce horizontal spacing on smaller screens. */
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 32px); }
+  .masthead-inner { min-height: 62px; }
+}
